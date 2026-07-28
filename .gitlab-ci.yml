@@ -1,0 +1,30 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - docker compose build
+  tags:
+    - docker
+
+test:
+  stage: test
+  script:
+    - echo "MERN build OK"
+  tags:
+    - docker
+
+deploy:
+  stage: deploy
+  script:
+    - docker compose down || true
+    - docker compose up -d
+    - docker compose ps
+  tags:
+    - docker
+  only:
+    - main
+
